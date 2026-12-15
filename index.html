@@ -25,7 +25,8 @@ input,select{font:inherit}
 @supports (animation-timeline: view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 @media (prefers-reduced-motion: reduce){.kb,.in1,.in2,.in3,.rv{animation:none}}
 </style>
-<style>[hidden]{display:none!important}html{scroll-behavior:smooth}img{max-width:100%}@media (max-width:700px){h1{font-size:44px!important}#about h2{font-size:36px!important}}</style>
+<style>[hidden]{display:none!important}html{scroll-behavior:smooth}img{max-width:100%}@media (max-width:700px){h1{font-size:44px!important}#about h2{font-size:36px!important}}.tab{padding:12px 24px;min-height:46px;border:1px solid #2B473D;background:transparent;color:#2B473D;font:inherit;font-size:16px;letter-spacing:.1em;cursor:pointer}.tab[aria-selected="true"]{background:#2B473D;color:#F3EFE6}
+</style>
 </head>
 <body>
 <div class="tex" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 300; color: #E6E1D6; line-height: 1.8; letter-spacing: 0.04em">
@@ -38,9 +39,8 @@ input,select{font:inherit}
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; letter-spacing: 0.12em">
 <a href="#about" style="color: #E6E1D6; text-decoration: none; padding: 10px 0">建案理念</a>
 <a href="#look" style="color: #E6E1D6; text-decoration: none; padding: 10px 0">建築外觀</a>
-<a href="#plan" style="color: #E6E1D6; text-decoration: none; padding: 10px 0">格局規劃</a>
-<a href="#inside" style="color: #E6E1D6; text-decoration: none; padding: 10px 0">室內示意</a>
-<a href="#location" style="color: #E6E1D6; text-decoration: none; padding: 10px 0">基地位置</a>
+<a href="#plan" style="color: #E6E1D6; text-decoration: none; padding: 10px 0">戶型規劃</a>
+<a href="#location" style="color: #E6E1D6; text-decoration: none; padding: 10px 0">生活機能</a>
 <a href="#book" style="color: #1C221F; background: #C9A961; text-decoration: none; padding: 10px 22px; font-weight: 500">預約賞屋</a>
 </nav>
 </header>
@@ -58,15 +58,16 @@ input,select{font:inherit}
 <p style="margin: 0 0 8px; font-size: 13px; letter-spacing: 0.4em; color: #D8C08A">MURI SEN</p>
 <div style="width: 48px; height: 1px; background: #D8C08A; margin-bottom: 28px"></div>
 <p style="margin: 0 0 20px; font-size: 17px">沐日森座落桃園大溪員林段。每層只規劃一戶，採光、通風與隱私都留給您一家。</p>
-<p style="margin: 0; font-size: 17px; color: #BDB6A6">電梯直達家門，不與鄰居共用梯廳。回到家，就是一片只屬於自己的安靜森林。</p>
+<p style="margin: 0; font-size: 17px; color: #BDB6A6">電梯直達家門，不與鄰居共用梯廳。回到家，就是一片只屬於自己的安靜森林。光電節能新生活，未來綠金宅首選。</p>
 </div>
 </div>
 <img class="rv" src="images/front.jpg" alt="沐日森立面 3D 示意圖" style="flex: 1 1 380px; min-width: 0; width: 100%; height: 560px; object-fit: cover">
 <div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid rgba(216,192,138,0.4); border-bottom: 1px solid rgba(216,192,138,0.4)">
 <div style="padding: 28px 24px"><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 30px; color: #FFFFFF">一層一戶</p><p style="margin: 0; font-size: 14px; color: #BDB6A6">獨立梯廳，進出單純</p></div>
 <div style="padding: 28px 24px"><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 30px; color: #D8C08A">880 <span style="font-size: 16px">萬起</span></p><p style="margin: 0; font-size: 14px; color: #BDB6A6">各戶價格請洽接待中心</p></div>
-<div style="padding: 28px 24px"><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 30px; color: #FFFFFF">2 房 2 衛</p><p style="margin: 0; font-size: 14px; color: #BDB6A6">B 戶（2F、4F）</p></div>
-<div style="padding: 28px 24px"><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 30px; color: #FFFFFF">電梯宅</p><p style="margin: 0; font-size: 14px; color: #BDB6A6">平面圖標示三菱電梯</p></div>
+<div style="padding: 28px 24px"><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 30px; color: #FFFFFF">2 房 2 衛</p><p style="margin: 0; font-size: 14px; color: #BDB6A6">A、B、C 三種戶型</p></div>
+<div style="padding: 28px 24px"><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 30px; color: #D8C08A">23%</p><p style="margin: 0; font-size: 14px; color: #BDB6A6">低公設比</p></div>
+<div style="padding: 28px 24px"><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 30px; color: #FFFFFF">國道三</p><p style="margin: 0; font-size: 14px; color: #BDB6A6">鄰近交流道</p></div>
 </div>
 </section>
 
@@ -81,31 +82,59 @@ input,select{font:inherit}
 
 <section id="plan" style="background: #F3EFE6; color: #26302B; padding: 110px 5%">
 <div style="max-width: 1200px; margin: 0 auto">
-<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 8px"><h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: 40px; color: #2B473D; letter-spacing: 0.2em">格局規劃</h2><span style="font-size: 13px; letter-spacing: 0.4em; color: #7A6232">FLOOR PLAN</span></div>
-<p style="margin: 0 0 32px; font-size: 16px; color: #4A5650">B 戶｜2F、4F｜客餐廳、廚房、主臥（含衛浴、陽台）、次臥、客衛、前陽台</p>
-<div class="rv" style="background: #FFFFFF; padding: 32px; overflow-x: auto"><img src="images/plan.jpg" alt="沐日森 B 戶 2F、4F 平面配置圖" style="display: block; width: 100%; min-width: 720px; height: auto"></div>
-<p style="margin: 16px 0 0; font-size: 13px; color: #5E6863">本平面圖僅供家具配置參考，實際空間格局尺寸以現場完工為準。</p>
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 8px"><h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: 40px; color: #2B473D; letter-spacing: 0.2em">戶型規劃</h2><span style="font-size: 13px; letter-spacing: 0.4em; color: #7A6232">FLOOR PLAN</span></div>
+<p style="margin: 0 0 28px; font-size: 16px; color: #4A5650">一層一戶，A、B、C 三種戶型，皆為 2 房 2 衛。點選戶別查看平面配置與室內示意。</p>
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px">
+<button type="button" class="tab" data-u="a" aria-selected="true">A 戶｜1F</button>
+<button type="button" class="tab" data-u="b" aria-selected="false">B 戶｜2F、4F</button>
+<button type="button" class="tab" data-u="c" aria-selected="false">C 戶｜3F、5F</button>
+<button type="button" class="tab" data-u="rf" aria-selected="false">頂樓｜RF</button>
 </div>
-</section>
-
-<section id="inside" style="max-width: 1200px; margin: 0 auto; padding: 120px 5%">
-<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 8px"><h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: 40px; color: #FFFFFF; letter-spacing: 0.2em">室內示意</h2><span style="font-size: 13px; letter-spacing: 0.4em; color: #D8C08A">INTERIOR</span></div>
-<p style="margin: 0 0 36px; font-size: 16px; color: #BDB6A6">淺木地板、間接照明與大地色系，把森林的安靜帶進家裡。</p>
-<img class="rv" src="images/living.jpg" alt="B 戶客廳渲染示意圖" style="display: block; width: 100%; height: auto">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 24px">
-<figure class="rv" style="margin: 0"><img src="images/master.jpg" alt="B 戶主臥渲染示意圖" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 18px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 18px; color: #D8C08A; letter-spacing: 0.3em">主臥室</figcaption></figure>
-<figure class="rv" style="margin: 0"><img src="images/second.jpg" alt="B 戶次臥渲染示意圖" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 18px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 18px; color: #D8C08A; letter-spacing: 0.3em">次臥室</figcaption></figure>
+<div class="unit" id="unit-a">
+<p style="margin: 0 0 20px; font-size: 16px; color: #4A5650"><strong style="font-family: 'Noto Serif TC', serif; font-size: 22px; color: #2B473D">A 戶</strong>｜1F｜前院、陽台、客餐廳、廚房、主臥（含衛浴）、次臥、客衛、後院</p>
+<div class="rv" style="background: #FFFFFF; padding: 28px; overflow-x: auto"><img src="images/a-plan.jpg" alt="沐日森 A 戶 1F 平面配置圖" style="display: block; width: 100%; min-width: 720px; height: auto"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 28px"><figure class="rv" style="margin: 0"><img src="images/a-living3.jpg" alt="A 戶客廳長廊渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客廳．長廊景深</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/a-living2.jpg" alt="A 戶客廳渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客廳．望向前院</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/a-living1.jpg" alt="A 戶客廳與廚房渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客廳．廚房</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/a-hall.jpg" alt="A 戶廊道與天井渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">廊道．採光天井</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/a-master.jpg" alt="A 戶主臥渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">主臥室</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/a-second.jpg" alt="A 戶次臥渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">次臥室</figcaption></figure></div>
 </div>
-<p style="margin: 16px 0 0; font-size: 13px; color: #A39C8C">以上為渲染示意圖，家具、裝潢及家電不在交屋範圍內，實際依買賣契約附件之建材設備表為準。</p>
+<div class="unit" id="unit-b" hidden>
+<p style="margin: 0 0 20px; font-size: 16px; color: #4A5650"><strong style="font-family: 'Noto Serif TC', serif; font-size: 22px; color: #2B473D">B 戶</strong>｜2F、4F｜客餐廳、廚房、主臥（含衛浴、陽台）、次臥、客衛、前陽台</p>
+<div class="rv" style="background: #FFFFFF; padding: 28px; overflow-x: auto"><img src="images/plan.jpg" alt="沐日森 B 戶 2F、4F 平面配置圖" style="display: block; width: 100%; min-width: 720px; height: auto"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 28px"><figure class="rv" style="margin: 0"><img src="images/b-living1.jpg" alt="B 戶客廳渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客廳</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/b-living2.jpg" alt="B 戶客廳採光渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客廳．大面採光</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/living.jpg" alt="B 戶客餐廳渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客餐廳</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/master.jpg" alt="B 戶主臥渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">主臥室</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/second.jpg" alt="B 戶次臥渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">次臥室</figcaption></figure></div>
+</div>
+<div class="unit" id="unit-c" hidden>
+<p style="margin: 0 0 20px; font-size: 16px; color: #4A5650"><strong style="font-family: 'Noto Serif TC', serif; font-size: 22px; color: #2B473D">C 戶</strong>｜3F、5F｜客餐廳、廚房、主臥（含衛浴、陽台）、次臥、客衛、前陽台</p>
+<div class="rv" style="background: #FFFFFF; padding: 28px; overflow-x: auto"><img src="images/c-plan.jpg" alt="沐日森 C 戶 3F、5F 平面配置圖" style="display: block; width: 100%; min-width: 720px; height: auto"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 28px"><figure class="rv" style="margin: 0"><img src="images/c-living1.jpg" alt="C 戶客廳渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客廳．書牆</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/c-living2.jpg" alt="C 戶客廳與廚房渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客廳．廚房</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/c-living3.jpg" alt="C 戶客廳長廊渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">客廳．長廊景深</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/c-master.jpg" alt="C 戶主臥渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">主臥室</figcaption></figure>
+<figure class="rv" style="margin: 0"><img src="images/c-second.jpg" alt="C 戶次臥渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">次臥室</figcaption></figure></div>
+</div>
+<div class="unit" id="unit-rf" hidden>
+<p style="margin: 0 0 20px; font-size: 16px; color: #4A5650"><strong style="font-family: 'Noto Serif TC', serif; font-size: 22px; color: #2B473D">頂樓</strong>｜RF｜露台、梯廳、電梯、水塔區</p>
+<div class="rv" style="background: #FFFFFF; padding: 28px; overflow-x: auto"><img src="images/rf-plan.jpg" alt="沐日森 RF 頂樓平面配置圖" style="display: block; width: 100%; min-width: 720px; height: auto"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 28px"><figure class="rv" style="margin: 0"><img src="images/rf-terrace.jpg" alt="頂樓露台渲染示意圖" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="background: #2A302C; padding: 14px; text-align: center; font-family: 'Noto Serif TC', serif; font-size: 17px; color: #D8C08A; letter-spacing: 0.3em">頂樓露台</figcaption></figure></div>
+</div>
+<p style="margin: 20px 0 0; font-size: 13px; color: #5E6863">平面圖僅供家具配置參考，實際空間格局尺寸以現場完工為準。室內為渲染示意圖，家具、裝潢及家電不在交屋範圍內，實際依買賣契約附件之建材設備表為準。</p>
+</div>
 </section>
 
 <section id="location" style="max-width: 1200px; margin: 0 auto; padding: 0 5% 120px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 360px">
 <div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 20px"><h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: 40px; color: #FFFFFF; letter-spacing: 0.2em">基地位置</h2><span style="font-size: 13px; letter-spacing: 0.4em; color: #D8C08A">LOCATION</span></div>
 <p style="margin: 0 0 28px; font-size: 18px">桃園市大溪區　員林段</p>
-<p style="margin: 0; font-size: 17px; color: #BDB6A6">大溪山水環繞，綠意就在生活周邊。歡迎預約賞屋，現場為您詳細介紹周邊環境與交通動線。</p>
+<p style="margin: 0; font-size: 17px; color: #BDB6A6">步行可達員樹林國小、三元公園與內山公路生活圈，超市、便利商店、早餐店就在身邊，開車上國道 3 號也方便。歡迎預約賞屋，現場為您詳細介紹周邊環境與交通動線。</p>
 </div>
 <img class="rv" src="images/ext2.jpg" alt="沐日森外觀 3D 示意圖" style="flex: 1 1 440px; min-width: 0; width: 100%; height: 380px; object-fit: cover">
+<div style="flex: 1 1 100%"><p style="margin: 0 0 14px; font-family: 'Noto Serif TC', serif; font-size: 22px; color: #D8C08A; letter-spacing: 0.2em">生活機能示意圖</p><a href="images/map.jpg" target="_blank" rel="noopener"><img class="rv" src="images/map.jpg" alt="沐日森周邊生活機能示意圖：員樹林國小、三元公園、便利商店與內山公路商圈" loading="lazy" style="display: block; width: 100%; height: auto"></a><p style="margin: 10px 0 0; font-size: 13px; color: #A39C8C">示意圖非依比例繪製，實際位置以現場為準。點圖可放大。</p></div>
 </section>
 
 <section aria-label="沐日森主視覺" style="background: #10171A"><img src="images/banner.jpg" alt="長翊建設 沐日森：沐光入室．森活一戶．一層一戶，總價880萬起" style="display: block; width: 100%; max-width: 1600px; margin: 0 auto; height: auto"></section>
@@ -120,13 +149,14 @@ input,select{font:inherit}
 <form id="bookForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">姓名<input type="text" name="姓名" required style="padding: 12px 14px; min-height: 24px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">手機<input type="tel" name="手機" required style="padding: 12px 14px; min-height: 24px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">想看的戶別<select name="想看的戶別" style="padding: 12px 14px; min-height: 50px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"><option>B 戶（2F／4F）</option><option>其他戶別</option><option>都想了解</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">想看的戶別<select name="想看的戶別" style="padding: 12px 14px; min-height: 50px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"><option>A 戶（1F）</option><option>B 戶（2F／4F）</option><option>C 戶（3F／5F）</option><option>都想了解</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">方便聯絡時段<select name="方便聯絡時段" style="padding: 12px 14px; min-height: 50px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"><option>平日白天</option><option>平日晚上</option><option>假日</option></select></label>
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <button type="submit" style="grid-column: 1 / -1; padding: 16px; min-height: 54px; border: 0; background: #C9A961; color: #1C221F; font-size: 17px; font-weight: 500; letter-spacing: 0.3em; cursor: pointer">立即預約</button>
 </form>
 
 <p style="margin: 32px 0 0; text-align: center">賞屋專線 <a href="tel:0988963725" style="color: #D8C08A">0988-963-725</a></p>
+<div style="margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: 15px; color: #BDB6A6; letter-spacing: 0.1em">或掃描 QR code 加 LINE 洽詢</span><img src="images/line-qr.jpg" alt="長翊建設 LINE QR code" style="width: 160px; height: auto; background: #FFFFFF; padding: 10px"></div>
 </div>
 </section>
 
@@ -147,6 +177,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
   .catch(function(){alert('送出失敗，請直接撥打賞屋專線 0988-963-725');})
   .finally(function(){b.disabled=false;b.textContent='立即預約';});});
 document.getElementById('resetBtn').addEventListener('click',function(){d.hidden=true;f.hidden=false;f.reset();});
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});document.querySelectorAll('.unit').forEach(function(u){u.hidden=u.id!=='unit-'+t.dataset.u;});});});
 </script>
 </body>
 </html>

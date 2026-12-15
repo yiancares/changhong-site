@@ -174,7 +174,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
   var fd=new FormData(f);fd.append('_subject','沐日森｜新的預約賞屋');fd.append('_template','table');fd.append('_captcha','false');
   fetch('https://formsubmit.co/ajax/davis790207@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd})
   .then(function(r){return r.json();}).then(function(j){if(String(j.success)!=='true')throw j;f.hidden=true;d.hidden=false;})
-  .catch(function(){alert('送出失敗，請直接撥打賞屋專線 0988-963-725');})
+  .catch(function(err){var m=(err&&err.message)?err.message:String(err);console.log('FormSubmit',err);alert('送出失敗（'+m+'）\n請直接撥打賞屋專線 0988-963-725');})
   .finally(function(){b.disabled=false;b.textContent='立即預約';});});
 document.getElementById('resetBtn').addEventListener('click',function(){d.hidden=true;f.hidden=false;f.reset();});
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});document.querySelectorAll('.unit').forEach(function(u){u.hidden=u.id!=='unit-'+t.dataset.u;});});});

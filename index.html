@@ -118,10 +118,11 @@ input,select{font:inherit}
 <div id="done" hidden style="border: 1px solid #D8C08A; padding: 40px; text-align: center"><p style="margin: 0 0 8px; font-family: 'Noto Serif TC', serif; font-size: 24px; color: #D8C08A">您已預約完成</p><p style="margin: 0 0 20px; color: #BDB6A6">專人將於您方便的時段與您聯繫。</p><button type="button" id="resetBtn" style="padding: 12px 28px; min-height: 44px; background: transparent; border: 1px solid #D8C08A; color: #E6E1D6; cursor: pointer">關閉</button></div>
 
 <form id="bookForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">姓名<input type="text" name="name" required style="padding: 12px 14px; min-height: 24px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">手機<input type="tel" name="phone" required style="padding: 12px 14px; min-height: 24px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">想看的戶別<select name="unit" style="padding: 12px 14px; min-height: 50px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"><option>B 戶（2F／4F）</option><option>其他戶別</option><option>都想了解</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">方便聯絡時段<select name="time" style="padding: 12px 14px; min-height: 50px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"><option>平日白天</option><option>平日晚上</option><option>假日</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">姓名<input type="text" name="姓名" required style="padding: 12px 14px; min-height: 24px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">手機<input type="tel" name="手機" required style="padding: 12px 14px; min-height: 24px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">想看的戶別<select name="想看的戶別" style="padding: 12px 14px; min-height: 50px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"><option>B 戶（2F／4F）</option><option>其他戶別</option><option>都想了解</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">方便聯絡時段<select name="方便聯絡時段" style="padding: 12px 14px; min-height: 50px; background: #2A302C; border: 1px solid #4A524D; color: #F3EAD3"><option>平日白天</option><option>平日晚上</option><option>假日</option></select></label>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <button type="submit" style="grid-column: 1 / -1; padding: 16px; min-height: 54px; border: 0; background: #C9A961; color: #1C221F; font-size: 17px; font-weight: 500; letter-spacing: 0.3em; cursor: pointer">立即預約</button>
 </form>
 
@@ -139,8 +140,12 @@ input,select{font:inherit}
 <script>
 var f=document.getElementById('bookForm'),d=document.getElementById('done');
 f.addEventListener('submit',function(e){e.preventDefault();
-  // TODO: 之後接 Google Apps Script，把 FormData 送到試算表
-  f.hidden=true;d.hidden=false;});
+  var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='送出中…';
+  var fd=new FormData(f);fd.append('_subject','沐日森｜新的預約賞屋');fd.append('_template','table');fd.append('_captcha','false');
+  fetch('https://formsubmit.co/ajax/davis790207@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd})
+  .then(function(r){return r.json();}).then(function(j){if(String(j.success)!=='true')throw j;f.hidden=true;d.hidden=false;})
+  .catch(function(){alert('送出失敗，請直接撥打賞屋專線 0988-963-725');})
+  .finally(function(){b.disabled=false;b.textContent='立即預約';});});
 document.getElementById('resetBtn').addEventListener('click',function(){d.hidden=true;f.hidden=false;f.reset();});
 </script>
 </body>

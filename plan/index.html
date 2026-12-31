@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>工地計畫小幫手｜長翊建設</title>
+<style>
+:root{--g:#123d31;--g2:#1f5a49;--gold:#b8923f;--bg:#f5f4ee;--ink:#1d2824;--mut:#5c6963;--line:#d5d8cf;--red:#a63a2a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:104px}
+header{background:var(--g);color:#fff;padding:14px 16px}header .in{max-width:680px;margin:auto;display:flex;gap:14px;align-items:center}header img{height:56px}header b{font-size:21px;display:block;line-height:1.3}header small{font-size:15px;color:#d9e4df}
+main{max-width:680px;margin:auto;padding:16px}
+#prog{display:flex;gap:4px;max-width:680px;margin:14px auto 0;padding:0 16px}#prog button{flex:1;height:32px;padding:12px 0;border:0;background:none}#prog i{display:block;height:8px;border-radius:4px;background:var(--line)}#prog .on i{background:var(--gold)}
+h1{font-size:25px;line-height:1.35;margin:8px 0 4px;color:var(--g)}.sub{color:var(--mut);margin:0 0 18px;font-size:16px}
+.f{margin:0 0 22px}.f>label,.f>.lb{display:block;font-weight:700;margin-bottom:6px}.hint{display:block;font-weight:400;font-size:15px;color:var(--mut)}
+input{width:100%;font:inherit;padding:12px;border:1px solid #aab3ac;border-radius:8px;background:#fff;color:var(--ink);min-height:50px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:inherit;padding:10px 15px;min-height:48px;border:1px solid #aab3ac;border-radius:8px;background:#fff;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--g2);border-color:var(--g2);color:#fff;font-weight:700}
+.chips.st button{flex:1;padding:10px 4px}.chips.st button.no[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.ck{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}.ck b{display:block}.ck .hint{margin-bottom:8px}.ck .chips{margin-top:8px}.due{margin-top:12px;font-size:16px}
+.note{background:#fff7e0;border:1px solid #e6d199;border-radius:8px;padding:12px 14px;font-size:16px;margin:0 0 18px}
+.doc{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}.doc label{display:flex;gap:12px;flex:1;align-items:center}.doc input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--g2)}.doc span{font-size:15px;color:var(--mut);display:block}
+.lnk{font:inherit;font-size:16px;color:var(--g2);background:none;border:0;text-decoration:underline;min-height:44px;padding:6px;white-space:nowrap}
+.big{font:inherit;font-weight:700;width:100%;min-height:56px;border-radius:10px;border:1px solid var(--g);background:var(--g);color:#fff;margin-top:10px}.big.w{background:#fff;color:var(--g)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}nav .in{max-width:680px;margin:auto;display:flex;gap:10px}nav .big{margin:0}nav .w{flex:0 0 34%}
+dialog{width:100%;max-width:760px;height:100dvh;max-height:none;border:0;padding:0;margin:auto}dialog .bar{position:sticky;top:0;background:var(--g);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 14px}dialog .bar .lnk{color:#fff}
+#pv{padding:16px;font-family:"DFKai-SB","BiauKai","標楷體","Noto Serif TC",serif}#pv h2{font-size:21px;margin:22px 0 6px}#pv h3{font-size:18px;margin:16px 0 4px}#pv p{margin:6px 0;text-indent:2em;white-space:pre-line}#pv .tw{overflow-x:auto;margin:10px 0}#pv table{border-collapse:collapse;width:100%;min-width:420px;font-size:15px;line-height:1.45}#pv td,#pv th{border:1px solid #777;padding:5px;vertical-align:top;white-space:pre-line}#pv mark{background:#ffe58a}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#msg{min-height:28px;margin:10px 0;font-weight:700;color:var(--g2)}
+</style></head><body>
+<header><div class="in"><img src="../images/logo.png" alt="長翊建設"><div><b>工地計畫小幫手</b><small>點一點、填一填，產出自己的計畫</small></div></div></header>
+<div id="prog"></div><main id="m"></main>
+<nav><div class="in"><button class="big w" id="bk">上一步</button><button class="big" id="nx">下一步</button></div></nav>
+<dialog id="dlg"><div class="bar"><b id="pt"></b><button class="lnk" id="cl">關閉</button></div><div id="pv"></div></dialog>
+<script src="content.js"></script>
+<script>
+if(/\bLine\//i.test(navigator.userAgent)&&!/openExternalBrowser/.test(location.search))location.replace(location.pathname+'?openExternalBrowser=1');
+var KEY='changhong-plan-v1',S={name:'沐日森',addr:'桃園市大溪區員林段',owner:'長翊建設有限公司',up:'5'},step=0,sel=null;
+try{var o=JSON.parse(localStorage.getItem(KEY));if(o)S=o}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var T=function(k,l,h,t){return {k:k,l:l,h:h,t:t||'text'}},C=function(k,l,o,m,h){return {k:k,l:l,o:o,m:m,h:h}};
+var STEPS=[
+ {t:'這個工地的基本資料',s:'不知道的先空著，之後再補，填過的會留在這支手機。',f:[T('name','工程名稱'),T('addr','工地地址或地號'),T('permit','建照號碼','在建造執照上'),T('owner','起造人（建設公司）'),
+  C('role','工程是怎麼發包的？',['全部交給營造廠','我分別找各工班','還不確定']),T('contractor','營造廠名稱','建照上的承造人'),T('engineer','營造廠的專任工程人員（技師）'),T('architect','監造建築師'),
+  T('chief','工地負責人姓名'),T('chiefTel','工地負責人電話','','tel'),T('osh','職安業務主管姓名','有上課拿到證書的人'),C('struct','房子是什麼構造？',['鋼筋混凝土（RC）','鋼骨鋼筋混凝土（SRC）','鋼構','加強磚造']),C('up','地上幾層？',['1','2','3','4','5','6','7']),C('down','地下幾層？',['0','1','2']),T('start','開工日期','','date'),T('end','預計完工日期','','date')]},
+ {t:'現在做到哪裡、誰在做',s:'可以複選。',f:[C('stage','目前進度',['還沒開工','整地開挖','基礎','結構體','外牆','水電裝修','收尾'],1),C('people','每天最多幾個人在工地？',['5 人以下','6 至 29 人','30 人以上'],0,'下包的工人也要算'),
+  C('trades','有哪些工班？',['土方','模板','鋼筋','混凝土','鷹架','水電','泥作','防水','油漆','電梯','吊車','鋁門窗'],1),C('foreign','有外籍移工嗎？',['有','沒有']),C('works','會做到哪些工作？',Object.keys(RISKS),1,'選了哪些，風險評估表就會列出哪些')]},
+ {t:'現場做到了嗎？',s:'照實選就好。選「還沒」的會自動列進改善清單。',ck:1},
+ {t:'鄰居和里長',s:'會產出一張給里長、鄰居看的說明。',f:[C('nei','大家在意什麼？',Object.keys(NEI),1),C('endWk','平日做到幾點？',['下午 5 時','下午 6 時','晚間 8 時','晚間 10 時'],0,'桃園規定早上 8 點後才能開始'),C('holiday','假日有施工嗎？',['假日不施工','假日會施工'],0,'假日中午 12 點到 2 點、晚上 6 點後不能有噪音'),T('neiName','鄰居可以找誰？'),T('neiTel','聯絡電話','會印在給鄰居的說明上','tel')]},
+ {t:'萬一出事怎麼辦',s:'用在緊急應變計畫。',f:[T('report','負責打電話通報的人'),T('aider','會急救的人'),T('meetPt','疏散集合點','例如：工地大門對面空地'),T('hosp','最近的醫院'),T('hospTel','醫院電話','','tel'),T('inspTel','桃園市勞動檢查處電話','請查市府網站確認後填入','tel')]},
+ {t:'產出我的計畫',s:'先看缺什麼，再勾要的文件。',out:1}];
+function $(i){return document.getElementById(i)}
+function chips(f){return '<div class="f"><div class="lb" id="l_'+f.k+'">'+f.l+(f.m?'（可複選）':'')+(f.h?'<span class="hint">'+f.h+'</span>':'')+'</div><div class="chips" role="group" aria-labelledby="l_'+f.k+'">'+f.o.map(function(x){var on=f.m?(S[f.k]||[]).indexOf(x)>=0:S[f.k]===x;return '<button data-k="'+f.k+'" data-v="'+esc(x)+'" data-m="'+(f.m?1:'')+'" aria-pressed="'+on+'">'+esc(x)+'</button>'}).join('')+'</div></div>'}
+function missing(){var r=[];STEPS.forEach(function(st,i){if(st.f){var n=st.f.filter(function(f){var v=S[f.k];return !v||!v.length}).map(function(f){return f.l.replace(/[？?]/,'')});if(n.length)r.push([i,st.t,n])}
+ if(st.ck){var c=CHECKS.filter(function(x){return !(S.chk||{})[x[0]]}).length,d=CHECKS.filter(function(x){return (S.chk||{})[x[0]]==='no'&&!(S.due||{})[x[0]]}).length,n=[];if(c)n.push(c+' 題還沒回答');if(d)n.push(d+' 項還沒填完成日期');if(n.length)r.push([i,st.t,n])}});return r}
+function draw(top){var st=STEPS[step],h='<h1>'+st.t+'</h1><p class="sub">'+st.s+'</p>';
+ $('prog').innerHTML=STEPS.map(function(x,i){return '<button data-go="'+i+'" class="'+(i<=step?'on':'')+'" aria-label="第 '+(i+1)+' 步：'+x.t+'"><i></i></button>'}).join('');
+ if(st.f)h+=st.f.map(function(f){var x=f.o?chips(f):'<div class="f"><label for="i_'+f.k+'">'+f.l+(f.h?'<span class="hint">'+f.h+'</span>':'')+'</label><input id="i_'+f.k+'" data-i="'+f.k+'" type="'+f.t+'" value="'+esc(S[f.k]||'')+'"></div>';
+  if(f.k==='role'&&S.role==='我分別找各工班')x+='<div class="note">建照上還是要有承造人（營造廠），請先確認是哪一家。各工班一起施工時，也要書面指定誰負責整體安全管理。</div>';
+  if(f.k==='down'&&+S.down>0)x+='<div class="note">有挖地下室，原則上要做鄰房現況鑑定。請問監造建築師辦了沒。</div>';
+  if(f.k==='people'&&S.people==='30 人以上')x+='<div class="note">30 人以上，要設職安人員並向勞檢機構登錄報備，請營造廠確認。</div>';return x}).join('');
+ if(st.ck)h+=CHECKS.map(function(x){var v=(S.chk||{})[x[0]];return '<div class="ck"><b>'+x[1]+'</b>'+(x[2]?'<span class="hint">'+x[2]+'</span>':'')+'<div class="chips st" role="group" aria-label="'+x[1]+'">'+[['yes','有'],['no','還沒'],['na','用不到']].map(function(y){return '<button class="'+y[0]+'" data-c="'+x[0]+'" data-v="'+y[0]+'" aria-pressed="'+(v===y[0])+'">'+y[1]+'</button>'}).join('')+'</div>'+(v==='no'?'<div class="due"><label for="d_'+x[0]+'">預計哪天做好？</label><input type="date" id="d_'+x[0]+'" data-d="'+x[0]+'" value="'+esc((S.due||{})[x[0]]||'')+'"></div>':'')+'</div>'}).join('');
+ if(st.out){sel=sel||DOCS.map(function(d){return d[0]});var ms=missing();
+  h+=ms.length?'<div class="note"><b>還沒填的</b>（文件裡會標黃色「待填」，也可以先產出）'+ms.map(function(x){return '<div>'+esc(x[2].join('、'))+' <button class="lnk" data-go="'+x[0]+'">去填</button></div>'}).join('')+'</div>':'<div class="note">資料都填齊了。</div>';
+  h+=DOCS.map(function(d){return '<div class="doc"><label><input type="checkbox" data-s="'+d[0]+'"'+(sel.indexOf(d[0])>=0?' checked':'')+'><div>'+d[1]+'<span>'+d[2]+'</span></div></label><button class="lnk" data-p="'+d[0]+'">看內容</button></div>'}).join('');
+  h+='<button class="big" id="dl">下載 Word 檔</button><button class="big w" id="sh"'+(navigator.canShare?'':' hidden')+'>傳給別人</button><div id="msg" role="status"></div><p class="sub">文件日期會是今天的日期。這是草稿，請營造廠和工地負責人看過、改過再簽名。施工計畫書一定要由營造廠的技師簽署。</p><p class="sub">你填的資料只存在這支手機，不會上傳。</p><button class="lnk" id="clr">清除全部資料重填</button>'}
+ $('m').innerHTML=h;$('bk').hidden=step===0;$('nx').hidden=!!st.out;if(top)scrollTo(0,0)}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.k){if(d.m){var a=S[d.k]=S[d.k]||[],i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1)}else S[d.k]=S[d.k]===d.v?'':d.v;save();draw()}
+ else if(d.c){S.chk=S.chk||{};S.chk[d.c]=S.chk[d.c]===d.v?'':d.v;save();draw()}
+ else if(d.go){step=+d.go;draw(1)}else if(d.p)preview(d.p);
+ else if(b.id==='bk'){step--;draw(1)}else if(b.id==='nx'){step++;draw(1)}else if(b.id==='cl')$('dlg').close();
+ else if(b.id==='dl')out(false);else if(b.id==='sh')out(true);
+ else if(b.id==='clr'){if(b.dataset.y){try{localStorage.removeItem(KEY)}catch(x){}location.reload()}else{b.dataset.y=1;b.textContent='確定要清除？再按一次就會清掉'}}});
+document.addEventListener('input',function(e){var d=e.target.dataset;if(d.i)S[d.i]=e.target.value;else if(d.d){S.due=S.due||{};S.due[d.d]=e.target.value}else return;save()});
+document.addEventListener('change',function(e){var k=e.target.dataset.s;if(k){sel=sel.filter(function(x){return x!==k});if(e.target.checked)sel.push(k);file=null}});
+function mk(x){return esc(x).split(M).join('<mark>'+M+'</mark>')}
+function title(k){return DOCS.find(function(d){return d[0]===k})[1]}
+function preview(k){var L=0,h='';makeDocs(S)[k].forEach(function(b){var t=b[0]==='li';if(t&&!L){h+='<ol>';L=1}if(!t&&L){h+='</ol>';L=0}
+ h+=t?'<li>'+mk(b[1])+'</li>':b[0]==='h1'?'<h2>'+mk(b[1])+'</h2>':b[0]==='h2'?'<h3>'+mk(b[1])+'</h3>':b[0]==='p'?'<p>'+mk(b[1])+'</p>':b[0]==='t'?'<div class="tw"><table><tr>'+b[2].map(function(x){return '<th>'+mk(x)+'</th>'}).join('')+'</tr>'+b[3].map(function(r){return '<tr>'+r.map(function(x){return '<td>'+mk(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>':''});
+ $('pv').innerHTML=h+(L?'</ol>':'');$('pt').textContent=title(k);$('dlg').showModal();$('dlg').scrollTop=0}
+var FONT={ascii:'Times New Roman',hAnsi:'Times New Roman',cs:'Times New Roman',eastAsia:'標楷體'};
+function build(keys){var X=docx,all=makeDocs(S),kids=[],n=0;
+ function runs(t,o){var r=[];String(t).split('\n').forEach(function(l,i){l.split(M).forEach(function(p,j){if(j)r.push(new X.TextRun(Object.assign({text:M,highlight:'yellow'},o)));if(p||(!j&&i))r.push(new X.TextRun(Object.assign({text:p,break:i&&!j?1:0},o)))})});return r}
+ function P(t,o,p){return new X.Paragraph(Object.assign({children:runs(t,o),spacing:{line:360}},p))}
+ keys.forEach(function(k,ix){n++;var brk=ix>0,lc=0;
+  kids.push(P(S.name||M,{size:28},{alignment:'center',pageBreakBefore:brk,spacing:{line:360,after:0}}),P(title(k),{size:36,bold:true},{alignment:'center',heading:'Heading1',spacing:{line:360,after:80}}),P('製作日期：'+roc(),{size:24},{alignment:'right',spacing:{line:300,after:120}}));
+  var pb=false;all[k].forEach(function(b){var y=b[0];if(y!=='li')lc=0;
+   if(y==='pb')pb=true;
+   else if(y==='h1'){kids.push(P(b[1],{size:30,bold:true},{heading:'Heading2',keepNext:true,pageBreakBefore:pb,spacing:{line:360,before:200,after:60}}));pb=false}
+   else if(y==='h2')kids.push(P(b[1],{size:27,bold:true},{heading:'Heading3',keepNext:true,spacing:{line:360,before:120}}));
+   else if(y==='p')kids.push(P(b[1],{},{indent:{firstLine:540}}));
+   else if(y==='li'){lc++;kids.push(P('（'+'一二三四五六七八九十'.charAt(lc-1)+'）'+b[1],{},{indent:{left:810,hanging:810}}))}
+   else{var W=9354,w=b[1].map(function(q){return Math.round(W*q/100)});var row=function(r,hd){return new X.TableRow({tableHeader:hd,cantSplit:true,children:r.map(function(c,i){return new X.TableCell({width:{size:w[i],type:'dxa'},shading:hd?{type:'clear',fill:'E7ECE6',color:'auto'}:undefined,margins:{top:50,bottom:50,left:80,right:80},children:[new X.Paragraph({children:runs(c,{size:23,bold:hd}),spacing:{line:300},alignment:hd?'center':'left'})]})})})};
+    kids.push(new X.Table({width:{size:W,type:'dxa'},columnWidths:w,layout:'fixed',rows:[row(b[2],true)].concat(b[3].map(function(r){return row(r,false)}))}),new X.Paragraph({spacing:{line:200},children:[]}))}})});
+ return new X.Document({creator:S.owner||'',title:'工地計畫',styles:{default:{document:{run:{font:FONT,size:27}},heading1:{run:{font:FONT,color:'000000'}},heading2:{run:{font:FONT,color:'000000'}},heading3:{run:{font:FONT,color:'000000'}}}},
+  sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1276,bottom:1134,left:1276,right:1276}}},footers:{default:new X.Footer({children:[new X.Paragraph({alignment:'center',children:[new X.TextRun({children:[X.PageNumber.CURRENT],size:22})]})]})},children:kids}]})}
+var file=null,stamp='';
+function loadLib(){return window.docx?Promise.resolve():new Promise(function(r,j){var s=document.createElement('script');s.src='docx.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+async function out(share){var keys=DOCS.map(function(d){return d[0]}).filter(function(k){return sel.indexOf(k)>=0});if(!keys.length){$('msg').textContent='請先勾選至少一份文件。';return}
+ $('msg').textContent='產生中，請稍等…';
+ try{var st=JSON.stringify([S,keys]);if(!file||stamp!==st){await loadLib();var b=await docx.Packer.toBlob(build(keys));file=new File([b],(S.name||'工地').replace(/[\\/:*?"<>|]/g,'')+'_'+(keys.length===1?title(keys[0]):'工地計畫')+'.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});stamp=st}
+  if(share){if(!navigator.canShare({files:[file]})){$('msg').textContent='這支手機不能直接傳，請先下載再傳。';return}
+   try{await navigator.share({files:[file]});$('msg').textContent=''}catch(e){$('msg').textContent=e.name==='AbortError'?'':'檔案準備好了，請再按一次「傳給別人」。'}return}
+  var u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);$('msg').textContent='已產出，請到手機的「下載」或「檔案」裡找。'}
+ catch(e){$('msg').textContent='沒有產出成功，請確認網路後再按一次。'}}
+draw();
+</script></body></html>
